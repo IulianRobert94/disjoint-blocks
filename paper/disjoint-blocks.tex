@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A linear bound for square products of disjoint blocks},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Disjoint blocks and square classes}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\divi}{div}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Jac}{Jac}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\ol}{\overline}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}A linear bound for square products of disjoint blocks\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+
+\noindent\textbf{Abstract.}
+For each positive integer $k$, just $2k-1$ disjoint blocks of $k$
+consecutive positive integers suffice to represent any prescribed square
+class. The least entry can exceed any given bound, and every larger
+number of blocks works as well. This gives a linear sufficient threshold
+in Ulas's conjecture. For a prescribed multiset of lengths bounded by
+$L$, more than $L(L-1)$ blocks suffice. The proof uses a rectangular
+array in which a row and a column contribute each factor twice. Shifting
+a single block by one integer and using Pell's equation handles the
+even lengths. We give a formal verification in Lean.
+
+\section{Statement and context}
+
+Put $F_k(x)=\prod_{u=0}^{k-1}(x+u)$. The product
+$P=\prod_{i=1}^r F_{k_i}(s_i)$ represents the square class of $D>0$
+if $DP$ is a square. All lengths, starting points and representatives
+$D$ are positive integers.
+
+\begin{theorem}\label{t}
+Let $k\ge1$ and $r\ge2k-1$. For every $D\ge1$ and every integer $H\ge0$
+there are infinitely many tuples satisfying
+\[
+   H<s_1,\qquad s_i+k\le s_{i+1}\quad(1\le i<r),\qquad
+             D\prod_{i=1}^r F_k(s_i)=y^2 .
+\]
+In particular the common length $k$ admits a square product at every
+count $r\ge2k-1$, with the least entry tending to infinity.
+\end{theorem}
+
+\begin{theorem}\label{mixed}
+Let $k_1,\ldots,k_r$ be prescribed positive lengths. Suppose some $k$
+occurs at least $2k-1$ times. For any $D\ge1$ and $H\ge0$, one can choose
+pairwise disjoint blocks of these lengths above $H$ such that $DP$ is a
+square. This holds, in particular, whenever the lengths are at most $L$
+and $r>L(L-1)$. The spatial order of the lengths is free.
+\end{theorem}
+
+The original finiteness question of Erd\H os and Graham is recorded as
+problem 363 in \cite{Bloom}. Ulas \cite{U} gave infinite families for
+length four and asked in Conjecture~4 for infinitude for every sufficiently
+large number of blocks at each fixed length. See Bauer and Bennett
+\cite{BB} for additional counts at length four, Bennett and van Luijk
+\cite{BL} for length five, and Y{\i}ld{\i}z and G\"urel \cite{YG} for
+lengths six and seven.
+
+Davis's online proof \cite{D} already establishes Ulas's conjecture,
+with a separate extension to prescribed multisets of bounded lengths.
+In particular, the general existence assertion for $D=1$ has a prior
+proof. The results here give explicit bounds, uniform in $D$ and $H$,
+through a direct construction. We make no assertion that the thresholds
+are best possible. The question in problem 930 fixes $r$ before allowing
+all the lengths to grow. That question does not follow from these results.
+
+\section{The rectangle}
+
+Use the index sets and positive integer
+\[
+  A=\{1,\ldots,k-1\},\qquad B=\{k,\ldots,2k-1\},\qquad
+  C=\prod_{i\in A\cup B}i=(2k-1)! .
+\]
+Let $T$ be a positive multiple of $C$. For every $i\in A$ start a block
+at $T/i+k$. For every $j\in B$ start one at $T/j$. All blocks have length
+$k$. Denote their combined product by $P_0$. Then
+\begin{equation}\label{identity}
+    P_0 = \left(\frac{T}{C}\right)^k
+          \left(\prod_{i\in A}\prod_{j\in B}(T+ij)\right)^2 .
+\end{equation}
+Indeed, multiply each block with denominator $i$ by $i^k$. For
+$i\in A$ this gives the row $\prod_{j\in B}(T+ij)$. For $j\in B$ the
+scaled product is the corresponding column times $T$, from the extra
+index zero. Every entry in the rectangle occurs twice.
+
+Let $P_1$ be obtained by moving just the block beginning at $T/k$ one
+unit to the right. The discarded and added terms give
+\begin{equation}\label{shift}
+                       T P_1=(T+k^2)P_0 .
+\end{equation}
+In either construction the starting points have the form $T/i+c_i$
+for $1\le i<2k$, with $0\le c_i\le k$. Once
+\[
+                   T>(2k)^2(2k+H+1),
+\]
+they exceed $H$ and decrease by at least $k$ at each step. This follows
+from $T/i-T/(i+1)=T/(i(i+1))$. Reading them in reverse order gives
+the required inequalities.
+
+\section{Choosing the square class}
+
+Suppose first that $k$ is odd. Take $T=CDu^2$ with $u$ arbitrarily
+large. By \eqref{identity}, $DP_0$ is a square. If $k$ is even and $D$
+is a square, then $DP_0$ is a square for every such $T$.
+
+It remains to consider even $k$ and nonsquare $D$. Now $P_0$ itself
+is a square and we use $P_1$. For any large multiple $m$ of $C$, the
+integer $m^2D$ is positive and nonsquare. By the classical Pell theorem
+there are positive integers $x,y$ such that
+\[
+                        x^2-m^2D y^2=1 .
+\]
+Set $T=k^2m^2D y^2$. It is a multiple of $C$ and is arbitrarily large
+as $m$ grows. Moreover
+\[
+       T+k^2=k^2x^2,\qquad
+       DT(T+k^2)=(Dk^2mxy)^2 .
+\]
+Multiplying \eqref{shift} by $DT$ gives
+$T^2DP_1=DT(T+k^2)P_0$, a square. Therefore $DP_1$ is a square.
+
+This proves Theorem~\ref{t} at $r=2k-1$. Given more blocks, first set
+down the extra blocks in order above $H$. Multiply $D$ by their combined
+product and apply the construction above the last entry already used.
+There are infinitely many distinct tuples, since the lower bound on
+the first term can be increased arbitrarily.
+
+For Theorem~\ref{mixed}, reserve all copies of the repeated length $k$.
+Place all remaining blocks consecutively above $H$, include their product
+in $D$, and use Theorem~\ref{t} above them. If no length occurred often
+enough, the number of blocks would be at most
+\[
+                       \sum_{k=1}^L (2k-2)=L(L-1).
+\]
+This completes the proof.
+
+\section{Formal verification}
+
+The Lean development uses Mathlib and Lean 4.36.0. In particular the
+Pell input is the proved theorem
+\texttt{Pell.Solution$_1$.exists\_pos\_of\_not\_isSquare}. The argument
+requires no search for numerical examples.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Content\\
+\midrule
+\texttt{PellShift} & Divisibility, size and choice of $T$ via Pell\\
+\texttt{Rectangle} & Identities \eqref{identity} and \eqref{shift}\\
+\texttt{Batch} & Separation and the initial $2k-1$ blocks\\
+\texttt{CommonLength} & Theorem~\ref{t} and Ulas's square case\\
+\texttt{MixedLength} & Theorem~\ref{mixed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all five audited declarations, \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section*{Acknowledgements}
+OpenAI Codex was used as a research, proof, formalization and writing tool.
+
+\begin{thebibliography}{9}
+
+\bibitem{BB} M. Bauer and M.~A. Bennett.
+\href{https://personal.math.ubc.ca/~bennett/Erdos-Graham.pdf}{On a question of Erd\H os and Graham},
+Theorem~2.2.
+
+\bibitem{BL} M.~A. Bennett and R. van Luijk.
+\href{https://personal.math.ubc.ca/~bennett/BeVL-Oct18-2011b.pdf}{Squares from blocks of consecutive integers:
+a problem of Erd\H os and Graham}, Theorem~1.1.
+
+\bibitem{Bloom} T.~F. Bloom.
+\href{https://www.erdosproblems.com/363}{Erd\H os problem 363}
+and \href{https://www.erdosproblems.com/930}{Erd\H os problem 930}.
+
+\bibitem{D} C. Davis. \href{https://itsdavis.com/solved-conjectures/results/ulas-disjoint-square-blocks/proof/}{Ulas's conjecture on products of disjoint blocks}
+and \href{https://itsdavis.com/solved-conjectures/results/ulas-disjoint-square-blocks/mixed-lengths/}{Squares from blocks of bounded mixed lengths},
+\href{https://itsdavis.com/}{Solved Conjectures}, accessed 26 December 2026.
+
+\bibitem{U} M. Ulas.
+\href{https://www.e-periodica.ch/view/ens-001/2005/51/417}{On products of disjoint blocks of consecutive integers}.
+\emph{L'Enseignement Math\'ematique} \textbf{51} (2005), 331--334,
+Conjecture~4, p.~333.
+
+\bibitem{YG} B. Y{\i}ld{\i}z and E. G\"urel.
+\href{https://doi.org/10.1007/s00574-019-00158-9}{On a problem of Erd\H os and Graham}.
+\emph{Bull. Braz. Math. Soc.} \textbf{51} (2020), 397--415.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,29 @@
+BlockSquares.common_length {k r : ℕ} (hk : 0 < k) (hr : 2 * k - 1 ≤ r) {D : ℕ} (hD : 0 < D) (H : ℕ) :
+  ∃ s,
+    (∀ (i : Fin r), H < s i) ∧
+      (∀ (i j : Fin r), i < j → s i + k ≤ s j) ∧ IsSquare (D * ∏ i, ∏ u ∈ Finset.range k, (s i + u))
+BlockSquares.common_infinite {k r : ℕ} (hk : 0 < k) (hr : 2 * k - 1 ≤ r) {D : ℕ} (hD : 0 < D) (H : ℕ) :
+  {s |
+      (∀ (i : Fin r), H < s i) ∧
+        (∀ (i j : Fin r), i < j → s i + k ≤ s j) ∧ IsSquare (D * ∏ i, ∏ u ∈ Finset.range k, (s i + u))}.Infinite
+BlockSquares.ulas (k : ℕ) (hk : 1 ≤ k) (r : ℕ) (hr : 2 * k - 1 ≤ r) (H : ℕ) :
+  {s |
+      (∀ (i : Fin r), H < s i) ∧
+        (∀ (i j : Fin r), i < j → s i + k ≤ s j) ∧ IsSquare (∏ i, ∏ u ∈ Finset.range k, (s i + u))}.Infinite
+BlockSquares.mixed_of_repeated {L r D : ℕ} {d : Fin r → ℕ} (hd : ∀ (i : Fin r), 0 < d i ∧ d i ≤ L) {k : ℕ} (hk : 0 < k)
+  (hm : 2 * k - 1 ≤ {i | d i = k}.card) (hD : 0 < D) (H : ℕ) :
+  ∃ s,
+    (∀ (i : Fin r), H < s i) ∧
+      (∀ (i j : Fin r), i ≠ j → s i + d i ≤ s j ∨ s j + d j ≤ s i) ∧
+        IsSquare (D * ∏ i, ∏ u ∈ Finset.range (d i), (s i + u))
+BlockSquares.mixed_length {L r D : ℕ} {d : Fin r → ℕ} (hd : ∀ (i : Fin r), 0 < d i ∧ d i ≤ L) (hr : L * (L - 1) < r)
+  (hD : 0 < D) (H : ℕ) :
+  ∃ s,
+    (∀ (i : Fin r), H < s i) ∧
+      (∀ (i j : Fin r), i ≠ j → s i + d i ≤ s j ∨ s j + d j ≤ s i) ∧
+        IsSquare (D * ∏ i, ∏ u ∈ Finset.range (d i), (s i + u))
+'BlockSquares.common_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSquares.common_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSquares.ulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSquares.mixed_of_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSquares.mixed_length' depends on axioms: [propext, Classical.choice, Quot.sound]
